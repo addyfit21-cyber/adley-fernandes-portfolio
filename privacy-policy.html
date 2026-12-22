@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <style id="pf-overlay-style">
     @font-face {
       font-family: 'Body Grotesque';
@@ -35,10 +37,10 @@
     z-index: 99999999 !important;
     pointer-events: none !important;
     opacity: 0;
-    transform: translateZ(0);
     -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+    transform: translateZ(0);
     -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     will-change: opacity;
     transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
@@ -68,8 +70,6 @@
     }
   } catch (e) {}
 </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Artly Studios</title>
   <meta name="description" content="Privacy Policy for Artly Studios — how we collect, use, and protect your personal information." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,7 +132,7 @@
   </div>
 
   <!-- Top Right: Desktop Navigation (Horizontal) -->
-  <div id="nav-actions" class="flex flex-row items-center gap-1 sm:gap-2 md:gap-4 pointer-events-auto fixed top-2.5 right-2.5 md:top-6 md:right-8 z-[120] mix-blend-difference" style="touch-action: manipulation;">
+  <div id="nav-actions" class="flex flex-row items-center gap-1 sm:gap-2 md:gap-4 pointer-events-auto fixed top-2.5 right-2.5 md:top-6 md:right-8 z-[120] mix-blend-difference touch-manipulation">
     <a href="/" class="font-manrope text-[8px] tracking-[0.2em] uppercase text-white hover:opacity-70 transition-opacity py-2.5 px-2 inline-flex items-center">Index</a>
     
     <!-- Projects Dropdown -->

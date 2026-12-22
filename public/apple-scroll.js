@@ -36,16 +36,15 @@
 
   function promote(el) {
     el.style.willChange = 'transform, opacity';
-    el.style.backfaceVisibility = 'hidden';
-    el.style.webkitBackfaceVisibility = 'hidden';
   }
 
   function splitWords(el) {
     if (el.querySelector('.aw')) return null;
+    if (el.children.length > 0) return null; // preserve inner elements like <span class="ampersand">
     var raw = el.textContent.trim();
     if (!raw) return null;
     el.innerHTML = raw.split(/\s+/).map(function (w) {
-      return '<span class="aw" style="display:inline-block;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden;">' + w + '</span>';
+      return '<span class="aw" style="display:inline-block;">' + w + '</span>';
     }).join('\u00A0');
     return el.querySelectorAll('.aw');
   }
@@ -92,20 +91,40 @@
       if (h2.closest('.hero-marquee'))return;
 
       var words = splitWords(h2);
-      if (!words) return;
+      if (!words) {
+        gsap.set(h2, { y: 32, opacity: 0, force3D: true });
+        ScrollTrigger.create({
+          trigger: h2,
+          start: 'top 89%',
+          once: true,
+          fastScrollEnd: true,
+          onEnter: function () {
+            promote(h2);
+            gsap.to(h2, {
+              y: 0, opacity: 1,
+              duration: isMobile ? 0.8 : 0.95,
+              ease: 'expo.out', force3D: true,
+              clearProps: 'will-change,transform'
+            });
+          }
+        });
+        return;
+      }
 
       // No gsap.set() — CSS handles initial opacity:0 + translateY
       ScrollTrigger.create({
         trigger: h2,
-        start: 'top 87%',
+        start: 'top 89%',
         once: true,
+        fastScrollEnd: true,
         onEnter: function () {
+          words.forEach(promote);
           gsap.to(words, {
             y: 0, opacity: 1,
-            duration: isMobile ? 0.85 : 1.0,
+            duration: isMobile ? 0.75 : 0.9,
             ease: 'expo.out', force3D: true,
-            stagger: { each: isMobile ? 0.038 : 0.048, ease: 'power1.inOut' },
-            clearProps: 'will-change'
+            stagger: { each: isMobile ? 0.032 : 0.04, ease: 'power1.inOut' },
+            clearProps: 'will-change,transform'
           });
         }
       });
@@ -124,17 +143,18 @@
       if (el.closest('a.group'))                 return;
       if (el.closest('.fade-enter-card'))        return;
 
-      promote(el);
-      gsap.set(el, { y: 26, opacity: 0, force3D: true });
+      gsap.set(el, { y: 24, opacity: 0, force3D: true });
 
       ScrollTrigger.create({
         trigger: el,
         start: 'top 92%',
         once: true,
+        fastScrollEnd: true,
         onEnter: function () {
+          promote(el);
           gsap.to(el, {
-            y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', force3D: true,
-            clearProps: 'will-change'
+            y: 0, opacity: 1, duration: 0.75, ease: 'expo.out', force3D: true,
+            clearProps: 'will-change,transform'
           });
         }
       });
@@ -144,18 +164,19 @@
        3. PROJECT CARDS (Smooth individual scroll reveals)
        ════════════════════════════════════════════════════════════════════ */
     document.querySelectorAll('.portfolio-card').forEach(function (card) {
-      promote(card);
       ScrollTrigger.create({
         trigger: card,
-        start: 'top 88%',
+        start: 'top 90%',
         once: true,
+        fastScrollEnd: true,
         onEnter: function () {
+          promote(card);
           gsap.to(card, {
             y: 0, opacity: 1, scale: 1,
-            duration: isMobile ? 0.85 : 1.0,
+            duration: isMobile ? 0.75 : 0.9,
             ease: 'expo.out',
             force3D: true,
-            clearProps: 'will-change'
+            clearProps: 'will-change,transform'
           });
         }
       });
@@ -169,13 +190,15 @@
       var h  = parseFloat(window.getComputedStyle(el).height);
       var bg = window.getComputedStyle(el).backgroundColor;
       if (h > 4 || !bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') return;
-      el.style.willChange = 'transform';
-      el.style.backfaceVisibility = 'hidden';
       gsap.set(el, { scaleX: 0, transformOrigin: 'left center', force3D: true });
       ScrollTrigger.create({
-        trigger: el, start: 'top 92%', once: true,
+        trigger: el, start: 'top 92%', once: true, fastScrollEnd: true,
         onEnter: function () {
-          gsap.to(el, { scaleX: 1, duration: 0.8, ease: 'expo.out', force3D: true });
+          el.style.willChange = 'transform';
+          gsap.to(el, {
+            scaleX: 1, duration: 0.75, ease: 'expo.out', force3D: true,
+            clearProps: 'will-change'
+          });
         }
       });
     });
@@ -187,13 +210,14 @@
     if (about) {
       var portrait = about.querySelector('img.object-cover, [class*="aspect-"]');
       if (portrait) {
-        promote(portrait);
-        gsap.set(portrait, { x: -48, opacity: 0, scale: 0.97, force3D: true });
+        gsap.set(portrait, { x: -42, opacity: 0, scale: 0.97, force3D: true });
         ScrollTrigger.create({
-          trigger: portrait, start: 'top 82%', once: true,
+          trigger: portrait, start: 'top 84%', once: true, fastScrollEnd: true,
           onEnter: function () {
+            promote(portrait);
             gsap.to(portrait, {
-              x: 0, opacity: 1, scale: 1, duration: 1.1, ease: 'expo.out', force3D: true
+              x: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'expo.out', force3D: true,
+              clearProps: 'will-change,transform'
             });
           }
         });
@@ -201,14 +225,15 @@
 
       var toolItems = about.querySelectorAll('.grid > div, .grid > li');
       if (toolItems.length) {
-        Array.prototype.forEach.call(toolItems, promote);
-        gsap.set(toolItems, { y: 22, opacity: 0, force3D: true });
+        gsap.set(toolItems, { y: 20, opacity: 0, force3D: true });
         ScrollTrigger.create({
-          trigger: toolItems[0], start: 'top 88%', once: true,
+          trigger: toolItems[0], start: 'top 88%', once: true, fastScrollEnd: true,
           onEnter: function () {
+            Array.prototype.forEach.call(toolItems, promote);
             gsap.to(toolItems, {
-              y: 0, opacity: 1, duration: 0.7, ease: 'expo.out', force3D: true,
-              stagger: { each: 0.05, from: 'start' }
+              y: 0, opacity: 1, duration: 0.65, ease: 'expo.out', force3D: true,
+              stagger: { each: 0.04, from: 'start' },
+              clearProps: 'will-change,transform'
             });
           }
         });
@@ -219,22 +244,34 @@
        6. TESTIMONIALS
        ════════════════════════════════════════════════════════════════════ */
     document.querySelectorAll('main blockquote').forEach(function (el, i) {
-      promote(el);
-      gsap.set(el, { y: 34, opacity: 0, force3D: true });
+      gsap.set(el, { y: 28, opacity: 0, force3D: true });
       ScrollTrigger.create({
-        trigger: el, start: 'top 89%', once: true,
+        trigger: el, start: 'top 89%', once: true, fastScrollEnd: true,
         onEnter: function () {
+          promote(el);
           gsap.to(el, {
-            y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', force3D: true,
-            delay: i * 0.07
+            y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', force3D: true,
+            delay: i * 0.06,
+            clearProps: 'will-change,transform'
           });
         }
       });
     });
 
-    /* ── Refresh ScrollTrigger ──────────────────────────────── */
-    setTimeout(function () { ScrollTrigger.refresh(); }, 200);
-    setTimeout(function () { ScrollTrigger.refresh(); }, 800);
+    /* ── Single consolidated Refresh after fonts/load ──────── */
+    var refreshScheduled = false;
+    function scheduleRefresh() {
+      if (refreshScheduled) return;
+      refreshScheduled = true;
+      requestAnimationFrame(function () {
+        ScrollTrigger.refresh();
+        refreshScheduled = false;
+      });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleRefresh);
+    }
+    window.addEventListener('load', scheduleRefresh, { once: true });
   });
 
 })();

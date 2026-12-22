@@ -30,6 +30,13 @@
       font-display: swap;
       unicode-range: U+0000-0025, U+0027-002F, U+003A-FFFF;
     }
+    @font-face {
+      font-family: 'Niela Black';
+      src: url('/fonts/niela-black.otf') format('opentype');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
 
   #page-transition-overlay {
     position: fixed !important;
@@ -40,10 +47,10 @@
     z-index: 99999999 !important;
     pointer-events: none !important;
     opacity: 0;
-    transform: translateZ(0);
     -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+    transform: translateZ(0);
     -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     will-change: opacity;
     transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
@@ -349,8 +356,8 @@
       height: clamp(20px, 6.5vw, 26px);
       margin-top: -1px;
       background: linear-gradient(135deg, #4a4a54 0%, #303038 60%, #1e1e24 100%);
-      clip-path: polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%);
       -webkit-clip-path: polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%);
+      clip-path: polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%);
     }
     .mockup-mac-foot {
       width: 40%;
@@ -514,10 +521,37 @@
     display: inline-block;
   }
 
+  /* Projects Directory - Niela Black uppercase headings with -20 tracking (-0.02em) */
+  #projects-directory .project-dir-row .dir-title {
+    font-family: 'Niela Black', 'Body Grotesque', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  #projects-directory .project-dir-row .dir-title .project-idx-num {
+    font-family: 'Niela Black', 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Projects Directory - Clip horizontal slide animations so no scrollbar appears */
+  #projects-directory {
+    overflow-x: hidden;
+    overflow-x: clip;
+    contain: layout style;
+  }
+
   /* Projects Directory - Thin Black Borders & Smooth Hover Invert (Desktop Only) */
   .project-dir-row {
     border-bottom: 1px solid #000000 !important;
     transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-dir-row {
+      will-change: transform, opacity;
+    }
   }
 
   /* Desktop-only hover effect (1024px+ with mouse pointer); disabled on mobile & tablets */
@@ -583,18 +617,17 @@
   .portfolio-card-media {
     position: relative;
     overflow: hidden;
-    transform: translateZ(0);
     -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+    transform: translateZ(0);
     -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
   .portfolio-card-media img,
   .portfolio-card-media video {
-    transform: translateZ(0);
     -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+    transform: translateZ(0);
     -webkit-backface-visibility: hidden;
-    will-change: transform;
+    backface-visibility: hidden;
     transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease !important;
   }
   .portfolio-card-media::after {
@@ -608,18 +641,16 @@
     z-index: 50;
     border-radius: inherit;
     box-shadow: inset 0 0 0 1px rgba(27, 23, 23, 0.08);
-    transform: translateZ(0);
     -webkit-transform: translateZ(0);
-    will-change: opacity;
+    transform: translateZ(0);
   }
 
   .mockup-iphone-wrapper,
   .mockup-mac-wrapper {
-    transform: translateZ(0);
     -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+    transform: translateZ(0);
     -webkit-backface-visibility: hidden;
-    will-change: transform;
+    backface-visibility: hidden;
   }
 
   .portfolio-card-desc {
@@ -630,7 +661,6 @@
     transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none !important;
     user-select: none;
-    will-change: opacity;
   }
 
   @media (max-width: 767px) {
@@ -892,8 +922,8 @@
   }
 
   /* ─── Global Transition Polish ──────────────────────────────────── */
-  /* Smooth hover transitions for all interactive elements */
-  a, button {
+  /* Exclude GSAP-animated cards so CSS opacity transitions never fight scroll scrubbing */
+  a:not(.project-dir-row):not(.portfolio-card), button {
     transition-property: color, background-color, border-color, opacity;
     transition-duration: 0.35s;
     transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -949,10 +979,10 @@
   .cube-mask {
     transform: translateZ(0);
     backface-visibility: hidden;
-    -webkit-mask-image: url('Images/Copilot_20260615_130809.webp');
+    -webkit-mask-image: url('/Images/Copilot_20260615_130809.webp');
     -webkit-mask-position: center;
     -webkit-mask-repeat: no-repeat;
-    mask-image: url('Images/Copilot_20260615_130809.webp');
+    mask-image: url('/Images/Copilot_20260615_130809.webp');
     mask-position: center;
     mask-repeat: no-repeat;
     -webkit-mask-size: var(--cube-size) auto;
@@ -1003,10 +1033,9 @@
     color: #000000 !important;
   }
 
-  /* ─── Card hover lift ────────────────────────────────────────────── */
+  /* ─── Card hover lift (shadow only so transform never fights GSAP) ── */
   .fade-enter-card {
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* ─── Section heading shimmer line ──────────────────────────────── */
@@ -1141,7 +1170,7 @@
   .apple-hero-entered .apple-hero-item {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
+    filter: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .apple-hero-item {
@@ -1585,13 +1614,13 @@
         
         <!-- Formation 0 Text (Anchored Left) -->
         <div class="skill-item absolute inset-y-0 left-0 px-6 md:px-16 lg:px-24 flex flex-col justify-center w-full md:w-1/2 opacity-100">
-          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] mb-6 text-zinc-300 drop-shadow-md">Okay, but</h2>
+          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] mb-6 text-zinc-300">Okay, but</h2>
           <p class="text-base md:text-lg lg:text-xl font-manrope font-light text-white/90 leading-relaxed">what exactly do I do?</p>
         </div>
 
         <!-- Formation 1 Text (Anchored Right) -->
         <div class="skill-item absolute inset-y-0 right-0 px-6 md:px-16 lg:px-24 flex flex-col justify-center w-full md:w-1/2 opacity-0 items-end text-right">
-          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] text-zinc-300 mb-6 drop-shadow-md">
+          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] text-zinc-300 mb-6">
             I take ideas,<br>
             move a few pixels around,
           </h2>
@@ -1603,7 +1632,7 @@
 
         <!-- Formation 2 Text (Anchored Center) -->
         <div class="skill-item absolute inset-0 flex flex-col items-center justify-center opacity-0 text-center px-4">
-          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] text-zinc-300 mb-6 drop-shadow-md">
+          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] text-zinc-300 mb-6">
             You bring the idea.<br>I bring the visuals.
           </h2>
           <p class="text-base md:text-lg lg:text-xl font-manrope font-light text-zinc-400 leading-relaxed">
@@ -1613,7 +1642,7 @@
 
         <!-- Formation 3 Text (Anchored Top Left) -->
         <div class="skill-item absolute top-[20%] left-0 px-6 md:px-16 lg:px-24 flex flex-col items-start opacity-0 w-full md:w-1/2">
-          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] text-zinc-300 mb-6 drop-shadow-md">
+          <h2 class="font-dm text-3xl md:text-4xl lg:text-5xl font-medium tracking-normal leading-[1.28] text-zinc-300 mb-6">
             Go ahead.<br>Explore my work.
           </h2>
           <p class="text-base md:text-lg lg:text-xl font-manrope font-light text-zinc-400 leading-relaxed">
@@ -1634,9 +1663,8 @@
         margin-top: -50px; margin-left: -50px;
         border-radius: 0;
         overflow: hidden;
-        border: 1px solid rgba(255,255,255,0.1);
-        box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        will-change: transform;
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.35);
       }
       @media (min-width: 768px) {
         .choreography-img {
@@ -1728,7 +1756,7 @@
               trigger: '#services',
               start: 'top top',
               end: 'bottom bottom',
-              scrub: 1, 
+              scrub: 0.5,
               invalidateOnRefresh: true
             }
           });
@@ -1737,6 +1765,7 @@
           tl.to(wheel, {
             rotation: -360,
             ease: "none",
+            force3D: true,
             duration: 19
           }, 0);
 
@@ -1802,6 +1831,7 @@
         }
 
         function trySetup() {
+          if (window._choreoSetupDone) return;
           if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof window.HERO_IMAGES === 'undefined') {
             setTimeout(trySetup, 50);
             return;
@@ -4961,7 +4991,7 @@ document.addEventListener('DOMContentLoaded', function initLenis() {
   }
 
   const lenis = new Lenis({
-    duration: 1.2,
+    duration: 0.9,
     easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     orientation: 'vertical',
     gestureOrientation: 'vertical',
@@ -4986,7 +5016,7 @@ document.addEventListener('DOMContentLoaded', function initLenis() {
   gsap.ticker.add((time) => {
     lenis.raf(time * 1000); // gsap time is in seconds; lenis.raf expects ms
   });
-  gsap.ticker.lagSmoothing(500, 33);
+  gsap.ticker.lagSmoothing(0);
 
   // Keep ScrollTrigger refreshed every Lenis scroll event
   lenis.on('scroll', ScrollTrigger.update);
@@ -5152,6 +5182,44 @@ document.addEventListener('DOMContentLoaded', () => {
           leaveRaf = null;
         });
       });
+    });
+  }
+
+  // --- 6. Projects Directory Alternating Scroll-Scrubbed Slide Animation ---
+  const dirRows = document.querySelectorAll('#projects-directory .project-dir-row');
+  if (dirRows.length && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    const dirMM = gsap.matchMedia();
+
+    const setupDirRows = (distance, startPos, endPos, scrubVal) => {
+      dirRows.forEach((row, idx) => {
+        const fromX = idx % 2 === 0 ? -distance : distance; // 01 from left, 02 from right, etc.
+        gsap.fromTo(
+          row,
+          { x: fromX, opacity: 0, force3D: true },
+          {
+            x: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            force3D: true,
+            scrollTrigger: {
+              trigger: row,
+              start: startPos,
+              end: endPos,
+              scrub: scrubVal,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+      });
+    };
+
+    dirMM.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      setupDirRows(120, 'top 95%', 'top 52%', 0.35);
+    });
+
+    dirMM.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      setupDirRows(50, 'top 96%', 'top 62%', 0.25);
     });
   }
 

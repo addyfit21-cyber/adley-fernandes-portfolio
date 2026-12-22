@@ -55,7 +55,6 @@
 /* Hide scrollbars across all browsers without altering layout or placement */
 html, body {
   scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
 }
 ::-webkit-scrollbar {
   display: none !important;

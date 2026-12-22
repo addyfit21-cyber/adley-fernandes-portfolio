@@ -1,5 +1,7 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="light" lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <style id="pf-overlay-style">
     @font-face {
       font-family: 'Body Grotesque';
@@ -35,10 +37,10 @@
     z-index: 99999999 !important;
     pointer-events: none !important;
     opacity: 0;
-    transform: translateZ(0);
     -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+    transform: translateZ(0);
     -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     will-change: opacity;
     transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
@@ -72,8 +74,6 @@
     }
   } catch (e) {}
 </script>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Services | Adley Fernandes</title>
 <meta name="description" content="Transparent pricing for website design and development, branding, and graphic design by Artly Studios. Serving Indian and international clients. Custom quotes available."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,7 +315,7 @@
       <img src="/Images/Brands/Artly%20studio/Artly%20logo white.webp" alt="Artly Studios" class="h-10 md:h-14 w-auto object-contain" decoding="async" loading="lazy">
     </a>
   </div>
-  <div id="nav-actions" class="flex flex-row items-center gap-1 sm:gap-2 md:gap-4 pointer-events-auto fixed top-2.5 right-2.5 md:top-6 md:right-8 z-[120] mix-blend-difference" style="touch-action: manipulation;">
+  <div id="nav-actions" class="flex flex-row items-center gap-1 sm:gap-2 md:gap-4 pointer-events-auto fixed top-2.5 right-2.5 md:top-6 md:right-8 z-[120] mix-blend-difference touch-manipulation">
     <a href="/" class="font-manrope text-[8px] tracking-[0.2em] uppercase text-white hover:opacity-70 transition-opacity py-2.5 px-2 inline-flex items-center">Index</a>
     <div class="relative group flex flex-col items-center" id="nav-projects-group">
       <button type="button" id="nav-projects-btn" aria-expanded="false" aria-haspopup="true" class="nav-projects-btn bg-transparent text-white hover:opacity-70 py-2.5 px-2 font-manrope text-[8px] tracking-[0.2em] uppercase transition-opacity flex items-center gap-1 cursor-pointer">
