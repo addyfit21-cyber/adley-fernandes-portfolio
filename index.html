@@ -521,6 +521,155 @@
     display: inline-block;
   }
 
+
+  /* ── Hero Section Layout (moved from inline styles) ── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #0e0e0e;
+  }
+  #hero-video-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+  #hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(14, 14, 14, 0.85) 0%,
+      rgba(14, 14, 14, 0.40) 40%,
+      rgba(14, 14, 14, 0.12) 70%,
+      transparent 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+  #hero-text-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: clamp(20px, 3.5vh, 44px) clamp(20px, 4vw, 48px);
+    pointer-events: none;
+  }
+  .hero-text-inner {
+    pointer-events: auto;
+    max-width: min(480px, 100%);
+  }
+  #hero-kicker {
+    font-family: 'Switzer', -apple-system, sans-serif;
+    font-size: clamp(0.58rem, 0.85vw, 0.65rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(237, 235, 221, 0.6);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  #hero-headline {
+    font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    color: #EDEBDD;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    word-spacing: normal;
+    margin-bottom: 8px;
+  }
+  #hero-subheadline {
+    font-family: 'Switzer', -apple-system, sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.75rem, 0.95vw, 0.85rem);
+    color: rgba(237, 235, 221, 0.7);
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    word-spacing: normal;
+    margin-bottom: 16px;
+  }
+  #hero-cta-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #EDEBDD;
+    color: #1B1717;
+    border: 1px solid rgba(237, 235, 221, 0.3);
+    padding: 8px 18px;
+    font-family: 'Switzer', -apple-system, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+  .hero-cta-btn:hover {
+    background: #630000;
+    color: #EDEBDD;
+    border-color: #630000;
+  }
+  .hero-cta-arrow {
+    font-size: 12px;
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .hero-stats {
+    font-family: 'Switzer', -apple-system, sans-serif;
+    font-weight: 300;
+    font-size: 0.72rem;
+    color: rgba(237, 235, 221, 0.5);
+    letter-spacing: 0.02em;
+  }
+  #hero-right-zone {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    z-index: 8;
+    pointer-events: none;
+    transition: background-color 0.5s;
+  }
+  #hero-img-label {
+    display: none;
+  }
+  #services {
+    height: calc(var(--vh, 1vh) * 600);
+    min-height: calc(var(--vh, 1vh) * 600);
+  }
+  .services-sticky-stage {
+    height: calc(var(--vh, 1svh) * 100);
+  }
+  .dir-bg-tvb { background-color: #B8F818; }
+  .dir-bg-lukes { background-color: #6F4E37; }
+  .dir-bg-white { background-color: #FFFFFF; }
+  .dir-bg-execuvision { background-color: #70CFF8; }
+  .dir-bg-gte { background-color: #9E0B0F; }
+  .dir-bg-teas { background-color: #D9387A; }
+  .dir-bg-biancca { background-color: #B4B4B8; }
+  .dir-bg-posters { background-color: #FFA000; }
+  .dir-bg-calendar { background-color: #FFF8E7; }
+  .icon-fill {
+    font-variation-settings: 'FILL' 1;
+  }
+
   /* Projects Directory - Niela Black uppercase headings with -20 tracking (-0.02em) */
   #projects-directory .project-dir-row .dir-title {
     font-family: 'Niela Black', 'Body Grotesque', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -660,6 +809,7 @@
     font-weight: 400;
     transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none !important;
+    -webkit-user-select: none;
     user-select: none;
   }
 
@@ -868,7 +1018,6 @@
 
   /* Hide scrollbar across all browsers while preserving scrollability */
   html, body {
-    -ms-overflow-style: none;
     scrollbar-width: none;
   }
   ::-webkit-scrollbar {
@@ -878,7 +1027,7 @@
   }
 
   .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar { scrollbar-width: none; }
 
   /* ── Battery Saver & Low Power Mode: Suppress native play icons on all devices ── */
   video::-webkit-media-controls,
@@ -905,12 +1054,10 @@
     max-width: 0 !important;
     max-height: 0 !important;
   }
-  video::--webkit-media-controls-play-button {
-    display: none !important;
-  }
   video {
     pointer-events: none !important;
     -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
     user-select: none !important;
   }
   .portfolio-card, a, button, .group {
@@ -1071,7 +1218,7 @@
 
     /* Case study modal scrolling fix on iOS */
     #case-study-modal { touch-action: none; }
-    #case-study-content { -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+    #case-study-content { touch-action: pan-y; }
 
     /* Toolkit grid: 2 columns on mobile */
     #about .grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -1276,7 +1423,7 @@
   </div>
 
   <!-- Top Right: Desktop Navigation (Horizontal) -->
-  <div id="nav-actions" class="flex flex-row items-center gap-1 sm:gap-2 md:gap-4 pointer-events-auto fixed top-2.5 right-2.5 md:top-6 md:right-8 z-[120] mix-blend-difference" style="touch-action: manipulation;">
+  <div id="nav-actions" class="flex flex-row items-center gap-1 sm:gap-2 md:gap-4 pointer-events-auto fixed top-2.5 right-2.5 md:top-6 md:right-8 z-[120] mix-blend-difference touch-manipulation">
     <a href="/" class="font-manrope text-[8px] tracking-[0.2em] uppercase text-white hover:opacity-70 transition-opacity py-2.5 px-2 inline-flex items-center">Index</a>
     
     <!-- Projects Dropdown -->
@@ -1312,17 +1459,10 @@
        — Hero is normal 100vh. Wheel events in the right 40% of screen
          activate the carousel. Left side always scrolls page normally.
   ═══════════════════════════════════════════════════════════════ -->
-  <section id="hero" style="
-    position: relative;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    background: #0e0e0e;
-  ">
-
+  <section id="hero">
 
       <!-- ── Hero Media Layer (Footer Image for Mobile, Crystal-Clear Video for Desktop) ── -->
-      <div id="hero-video-container" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:hidden;">
+      <div id="hero-video-container">
         <!-- Mobile Hero Image (Footer image for mobile devices, zero video / no animations) -->
         <img 
           id="hero-image-mobile"
@@ -1344,97 +1484,31 @@
           preload="auto"
           poster="/Images/Hero video/hero-poster.webp"
           src="/Images/Hero video/Hero Animation.mp4"
-          style="width: 100%; height: 100%; object-fit: cover;"
         ></video>
         <!-- Dark gradient for text readability -->
-        <div style="
-          position:absolute;inset:0;
-          background: linear-gradient(
-            to top,
-            rgba(14,14,14,0.85) 0%,
-            rgba(14,14,14,0.40) 40%,
-            rgba(14,14,14,0.12) 70%,
-            transparent 100%
-          );
-          z-index:2;
-          pointer-events:none;
-        "></div>
+        <div class="hero-gradient-overlay"></div>
       </div>
 
       <!-- ── Hero Text Overlay ── -->
-      <div id="hero-text-overlay" style="
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        z-index: 10;
-        padding: clamp(20px, 3.5vh, 44px) clamp(20px, 4vw, 48px);
-        pointer-events: none;
-      ">
-        <div style="pointer-events:auto; max-width: min(480px, 100%);">
-          <p id="hero-kicker" class="apple-hero-item" style="
-            font-family: 'Switzer', -apple-system, sans-serif;
-            font-size: clamp(0.58rem, 0.85vw, 0.65rem);
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(237,235,221,0.6);
-            font-weight: 700;
-            margin-bottom: 8px;
-          ">Design Studio — 2024</p>
+      <div id="hero-text-overlay">
+        <div class="hero-text-inner">
+          <p id="hero-kicker" class="apple-hero-item">Design Studio — 2024</p>
 
-          <p id="hero-headline" class="apple-hero-item" style="
-            font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-weight: 700;
-            font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-            color: #EDEBDD;
-            line-height: 1.2;
-            letter-spacing: -0.015em;
-            word-spacing: normal;
-            margin-bottom: 8px;
-          ">Helping Brands Look Better.<br>Perform Better. Grow&nbsp;Faster.</p>
-          <p id="hero-subheadline" class="apple-hero-item" style="
-            font-family: 'Switzer', -apple-system, sans-serif;
-            font-weight: 300;
-            font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-            color: rgba(237,235,221,0.7);
-            line-height: 1.45;
-            letter-spacing: 0.01em;
-            word-spacing: normal;
-            margin-bottom: 16px;
-          ">Through branding, UI/UX design, and high-converting websites.</p>
+          <p id="hero-headline" class="apple-hero-item">Helping Brands Look Better.<br>Perform Better. Grow&nbsp;Faster.</p>
+          <p id="hero-subheadline" class="apple-hero-item">Through branding, UI/UX design, and high-converting websites.</p>
 
-          <div id="hero-cta-wrapper" class="apple-hero-item apple-hero-cta" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-            <a class="hero-cta-btn" href="https://api.whatsapp.com/send?phone=919987382295" target="_blank" rel="noopener" style="
-                display:inline-flex;align-items:center;gap:7px;
-                background:#EDEBDD;color:#1B1717;
-                border:1px solid rgba(237,235,221,0.3);
-                padding: 8px 18px;
-                font-family:'Switzer', -apple-system, sans-serif;
-                font-size: 0.62rem;
-                font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
-                text-decoration:none;
-                transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
-              " onmouseover="this.style.background='#630000';this.style.color='#EDEBDD';this.style.borderColor='#630000';" onmouseout="this.style.background='#EDEBDD';this.style.color='#1B1717';this.style.borderColor='rgba(237,235,221,0.3)';">Start a Project <span style="font-size:12px;display:inline-block;transition:transform 0.25s ease;">→</span></a>
-            <span style="
-              font-family:'Switzer', -apple-system, sans-serif;font-weight:300;
-              font-size: 0.72rem;
-              color:rgba(237,235,221,0.5);
-              letter-spacing: 0.02em;
-            ">20+ Projects &nbsp;·&nbsp; 10+ Clients &nbsp;·&nbsp; 2+ Years</span>
+          <div id="hero-cta-wrapper" class="apple-hero-item apple-hero-cta">
+            <a class="hero-cta-btn" href="https://api.whatsapp.com/send?phone=919987382295" target="_blank" rel="noopener">Start a Project <span class="hero-cta-arrow">→</span></a>
+            <span class="hero-stats">20+ Projects &nbsp;·&nbsp; 10+ Clients &nbsp;·&nbsp; 2+ Years</span>
           </div>
         </div>
       </div>
 
       <!-- ── Right-side zone glow ── -->
-      <div id="hero-right-zone" style="
-        position:absolute; right:0; top:0; bottom:0; width:40%;
-        z-index:8; pointer-events:none; transition:background 0.5s;
-      "></div>
-
-      
+      <div id="hero-right-zone"></div>
 
       <!-- ── Project label badge (HIDDEN) ── -->
-      <div id="hero-img-label" style="display: none;">
+      <div id="hero-img-label">
         <span id="hero-label-text"></span>
       </div>
 
@@ -1517,6 +1591,7 @@
       object-fit: cover;
       display: block;
       pointer-events: none;
+      -webkit-user-select: none;
       user-select: none;
     }
     #hero-orbit-ring .orbit-card.active-thumb {
@@ -1575,7 +1650,7 @@
 
 
 
-    <div id="brand-carousel-track" style="display:flex;width:max-content;align-items:center;" class="css-marquee-reverse">
+    <div id="brand-carousel-track" class="flex w-max items-center css-marquee-reverse">
 
       <!-- Half 1 -->
       <div class="brand-logo-row">
@@ -1598,8 +1673,8 @@
       </div>
     </div>
   </section>
-  <section id="services" class="bg-zinc-950 text-white relative" style="height: calc(var(--vh, 1vh) * 600); min-height: calc(var(--vh, 1vh) * 600);">
-    <div class="sticky top-0 w-full overflow-hidden" style="height: calc(var(--vh, 1svh) * 100);">
+  <section id="services" class="bg-zinc-950 text-white relative">
+    <div class="sticky top-0 w-full overflow-hidden services-sticky-stage">
       
       
 
@@ -1894,7 +1969,7 @@
     <div class="w-full flex flex-col border-t border-black">
 
       <!-- 01: The Venom Berries -->
-      <a href="tvb-brandbook.html" style="background-color: #B8F818;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="tvb-brandbook.html" class="dir-bg-tvb project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -1919,7 +1994,7 @@
       </a>
 
       <!-- 02: Luke's Iced Coffee -->
-      <a href="lukes-case-study.html" style="background-color: #6F4E37;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="lukes-case-study.html" class="dir-bg-lukes project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -1944,7 +2019,7 @@
       </a>
 
       <!-- 03: Nexzy -->
-      <a href="nexzy.html" style="background-color: #FFFFFF;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="nexzy.html" class="dir-bg-white project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -1969,7 +2044,7 @@
       </a>
 
       <!-- 04: ExecuVision Collective -->
-      <a href="execuvision.html" style="background-color: #70CFF8;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="execuvision.html" class="dir-bg-execuvision project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -1994,7 +2069,7 @@
       </a>
 
       <!-- 05: McLaren -->
-      <a href="mclaren.html" style="background-color: #FFFFFF;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="mclaren.html" class="dir-bg-white project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2019,7 +2094,7 @@
       </a>
 
       <!-- 06: Grand Theft Emo -->
-      <a href="grand-theft-emo.html" style="background-color: #9E0B0F;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="grand-theft-emo.html" class="dir-bg-gte project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2044,7 +2119,7 @@
       </a>
 
       <!-- 07: Porsche -->
-      <a href="porsche.html" style="background-color: #FFFFFF;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="porsche.html" class="dir-bg-white project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2069,7 +2144,7 @@
       </a>
 
       <!-- 08: Tea's CD's -->
-      <a href="teas-cds.html" style="background-color: #D9387A;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="teas-cds.html" class="dir-bg-teas project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2094,7 +2169,7 @@
       </a>
 
       <!-- 09: Biancca -->
-      <a href="album-artworks.html" style="background-color: #B4B4B8;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="album-artworks.html" class="dir-bg-biancca project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2119,7 +2194,7 @@
       </a>
 
       <!-- 10: Gig & Event Posters -->
-      <a href="posters.html" style="background-color: #FFA000;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="posters.html" class="dir-bg-posters project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2144,7 +2219,7 @@
       </a>
 
       <!-- 11: Nexzy Brand Identity -->
-      <a href="nexzy-brandbook.html" style="background-color: #FFFFFF;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="nexzy-brandbook.html" class="dir-bg-white project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2169,7 +2244,7 @@
       </a>
 
       <!-- 12: 2027 Calendar Design -->
-      <a href="calendar-2027.html" style="background-color: #FFF8E7;" class="project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
+      <a href="calendar-2027.html" class="dir-bg-calendar project-dir-row group block w-full px-5 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 md:py-12 lg:py-14 border-b border-black">
         <div class="flex items-center justify-between md:grid md:grid-cols-12 md:items-baseline md:gap-8 lg:gap-10">
           <div class="md:col-span-7 lg:col-span-7 flex flex-col justify-center min-w-0 pr-4 md:pr-0">
             <div class="hidden md:block mb-1 md:mb-3">
@@ -2200,7 +2275,7 @@
     <!-- Capabilities & Services - Sticky Scroll -->
 
   <!-- About Me Section -->
-<section id="categories-grid" style="scroll-margin-top: 100px;" class="w-full bg-[#EDEBDD] border-t border-[#1B1717]/10 relative">
+<section id="categories-grid" class="scroll-mt-[100px] w-full bg-[#EDEBDD] border-t border-[#1B1717]/10 relative">
 
   <!-- Cat image overlapping from the black section above -->
 
@@ -2250,12 +2325,12 @@
 
 
   <!-- ===================== EDITORIAL DESIGN & PRINT DESIGN ===================== -->
-  <div id="editorial-design" style="scroll-margin-top: 100px;" class="px-6 md:px-10 lg:px-12 pt-4 md:pt-8 pb-8 md:pb-12 border-t border-[#1B1717]/10">
+  <div id="editorial-design" class="scroll-mt-[100px] px-6 md:px-10 lg:px-12 pt-4 md:pt-8 pb-8 md:pb-12 border-t border-[#1B1717]/10">
     <div class="flex items-center gap-6 mb-3 pt-16 md:pt-24">
       <span class="block w-10 h-[2px] bg-[#630000]"></span>
       <span class="text-[8px] tracking-[0.35em] uppercase text-[#630000] font-bold">02 — Category</span>
     </div>
-    <h2 class="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[#1B1717] leading-none">Editorial <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Print Design</h2>
+    <h2 class="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[#1B1717] leading-none">Editorial <span class="ampersand">&amp;</span> Print Design</h2>
   </div>
 
   <div class="px-6 md:px-10 lg:px-12 pb-20 md:pb-48">
@@ -2295,7 +2370,7 @@
 
 
   <!-- ===================== LOGO DESIGN ===================== -->
-  <div id="logo-design" style="scroll-margin-top: 100px;" class="px-6 md:px-10 lg:px-12 pt-4 md:pt-8 pb-8 md:pb-12 border-t border-[#1B1717]/10">
+  <div id="logo-design" class="scroll-mt-[100px] px-6 md:px-10 lg:px-12 pt-4 md:pt-8 pb-8 md:pb-12 border-t border-[#1B1717]/10">
     <div class="flex items-center gap-6 mb-3 pt-16 md:pt-24">
       <span class="block w-10 h-[2px] bg-[#630000]"></span>
       <span class="text-[8px] tracking-[0.35em] uppercase text-[#630000] font-bold">03 — Category</span>
@@ -2357,7 +2432,7 @@
   </div>
 
   <!-- ===================== SOCIAL MEDIA POSTS ===================== -->
-  <div id="social-media-posts" style="scroll-margin-top: 100px;" class="px-6 md:px-10 lg:px-12 pt-4 md:pt-8 pb-8 md:pb-12 border-t border-[#1B1717]/10">
+  <div id="social-media-posts" class="scroll-mt-[100px] px-6 md:px-10 lg:px-12 pt-4 md:pt-8 pb-8 md:pb-12 border-t border-[#1B1717]/10">
     <div class="flex items-center gap-6 mb-3 pt-16 md:pt-24">
       <span class="block w-10 h-[2px] bg-[#630000]"></span>
       <span class="text-[8px] tracking-[0.35em] uppercase text-[#630000] font-bold">04 — Category</span>
@@ -2373,8 +2448,8 @@
         <p class="portfolio-card-desc order-first md:order-none">
           Launching a new brand identity — one post at a time.
         </p>
-        <div class="portfolio-card-media relative overflow-hidden w-full bg-[#EAEAEA]" style="aspect-ratio: 4/3;">
-          <img src="/Images/Social media carousels/social-media-carousel-tvb-card.webp" alt="TVB New Brand Identity Launch Social Media" loading="lazy" style="object-position: left center;" class="absolute inset-0 w-full h-full object-cover object-left transition-transform duration-[2.5s] group-hover:scale-105 opacity-90 group-hover:opacity-100" decoding="async">
+        <div class="portfolio-card-media relative overflow-hidden w-full aspect-[4/3] bg-[#EAEAEA]">
+          <img src="/Images/Social media carousels/social-media-carousel-tvb-card.webp" alt="TVB New Brand Identity Launch Social Media" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left transition-transform duration-[2.5s] group-hover:scale-105 opacity-90 group-hover:opacity-100" decoding="async">
         </div>
         <div class="flex justify-between items-baseline w-full px-1">
           <p class="text-[13px] md:text-[15px] tracking-tight text-[#1B1717] font-medium">TVB New Brand Identity Launch</p>
@@ -2387,7 +2462,7 @@
         <p class="portfolio-card-desc order-first md:order-none opacity-40">
           More social media work coming soon.
         </p>
-        <div class="portfolio-card-media relative overflow-hidden w-full bg-[#EAEAEA]" style="aspect-ratio: 4/3;">
+        <div class="portfolio-card-media relative overflow-hidden w-full aspect-[4/3] bg-[#EAEAEA]">
           <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
             <span class="block w-8 h-[1px] bg-[#1B1717]/20"></span>
             <p class="text-[9px] tracking-[0.3em] uppercase text-[#1B1717]/30 font-medium">Coming Soon</p>
@@ -2408,7 +2483,7 @@
       <span class="block w-10 h-[2px] bg-[#630000]"></span>
       <span class="text-[8px] tracking-[0.35em] uppercase text-[#630000] font-bold">03 — Category</span>
     </div>
-    <h2 class="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[#1B1717] leading-none">Posters <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Artworks</h2>
+    <h2 class="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[#1B1717] leading-none">Posters <span class="ampersand">&amp;</span> Artworks</h2>
   </div>
 
   <div class="px-6 md:px-10 lg:px-12 pb-20 md:pb-48">
@@ -2420,7 +2495,7 @@
         <p class="portfolio-card-desc desc-album-art order-first md:order-none">
           Turning music into something you can see.
         </p>
-        <div class="portfolio-card-media relative overflow-hidden w-full bg-[#EAEAEA]" style="aspect-ratio: 4/3;">
+        <div class="portfolio-card-media relative overflow-hidden w-full aspect-[4/3] bg-[#EAEAEA]">
           <img src="/Images/Brands/venom_berries/album-art-opt.webp" alt="Album Artwork" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2.5s] group-hover:scale-105 opacity-90 group-hover:opacity-100" decoding="async">
         </div>
         <div class="flex justify-between items-baseline w-full px-1">
@@ -2435,7 +2510,7 @@
         <p class="portfolio-card-desc desc-posters order-first md:order-none">
           Big ideas, bold visuals, and posters that refuse to blend in.
         </p>
-        <div class="portfolio-card-media relative overflow-hidden w-full bg-[#EAEAEA]" style="aspect-ratio: 4/3;">
+        <div class="portfolio-card-media relative overflow-hidden w-full aspect-[4/3] bg-[#EAEAEA]">
           <img src="/Images/emo-nite-billboard-mockup-opt.webp" alt="Poster Designs" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2.5s] group-hover:scale-105 opacity-90 group-hover:opacity-100" decoding="async">
         </div>
         <div class="flex justify-between items-baseline w-full px-1">
@@ -2464,7 +2539,7 @@
         <p class="portfolio-card-desc desc-execuvision order-first md:order-none">
           A travel blog built to make you want to pack your bags.
         </p>
-        <div class="portfolio-card-media mockup-card-surface" style="aspect-ratio: 3/4;">
+        <div class="portfolio-card-media mockup-card-surface aspect-[3/4]">
           <div class="mockup-iphone-stage">
             <!-- 3D iPhone Mockup Shell (Whole device visible) -->
             <div class="mockup-iphone-wrapper">
@@ -2502,7 +2577,7 @@
         <p class="portfolio-card-desc desc-nexzy order-first md:order-none">
           Making a tech company look as good as the tech behind it.
         </p>
-        <div class="portfolio-card-media mockup-card-surface" style="aspect-ratio: 4/3;">
+        <div class="portfolio-card-media mockup-card-surface aspect-[4/3]">
           <div class="mockup-mac-stage">
             <!-- 3D iMac Mockup Shell (Whole device visible) -->
             <div class="mockup-mac-wrapper">
@@ -2554,7 +2629,7 @@
         <p class="portfolio-card-desc desc-porsche order-first md:order-none">
           Putting some horsepower on paper.
         </p>
-        <div class="portfolio-card-media relative overflow-hidden w-full bg-[#EAEAEA]" style="aspect-ratio: 4/3;">
+        <div class="portfolio-card-media relative overflow-hidden w-full aspect-[4/3] bg-[#EAEAEA]">
           <img src="/Images/ART%20work/porsche-cover-opt.webp" alt="Porsche Sketches" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2.5s] group-hover:scale-105 opacity-90 group-hover:opacity-100" decoding="async">
         </div>
         <div class="flex justify-between items-baseline w-full px-1">
@@ -2568,7 +2643,7 @@
         <p class="portfolio-card-desc desc-mclaren order-first md:order-none">
           Fast cars, slow sketches, good details.
         </p>
-        <div class="portfolio-card-media relative overflow-hidden w-full bg-[#EAEAEA]" style="aspect-ratio: 4/3;">
+        <div class="portfolio-card-media relative overflow-hidden w-full aspect-[4/3] bg-[#EAEAEA]">
           <img src="/Images/ART%20work/sketches-opt.webp" alt="McLaren Sketches" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2.5s] group-hover:scale-105 opacity-90 group-hover:opacity-100" decoding="async">
         </div>
         <div class="flex justify-between items-baseline w-full px-1">
@@ -2880,12 +2955,12 @@
         </div>
       </div>
 
-      <!-- Category 01: Website Design <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Development -->
+      <!-- Category 01: Website Design <span class="ampersand">&amp;</span> Development -->
       <div class="pricing-category" data-service="web">
         <div class="pricing-category-header">
           <div><span class="category-eyebrow">Category 01</span></div>
           <div>
-            <h3 class="category-title">Website Design <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Development</h3>
+            <h3 class="category-title">Website Design <span class="ampersand">&amp;</span> Development</h3>
             <p class="category-desc">
               Bespoke, high-performance web experiences built for modern brands. Designed with meticulous craft, smooth interactions, and rock-solid responsive code.
             </p>
@@ -2925,12 +3000,12 @@
         </div>
       </div>
 
-      <!-- Category 02: Branding <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Visual Identity -->
+      <!-- Category 02: Branding <span class="ampersand">&amp;</span> Visual Identity -->
       <div class="pricing-category" data-service="branding">
         <div class="pricing-category-header">
           <div><span class="category-eyebrow">Category 02</span></div>
           <div>
-            <h3 class="category-title">Branding <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Visual Identity</h3>
+            <h3 class="category-title">Branding <span class="ampersand">&amp;</span> Visual Identity</h3>
             <p class="category-desc">
               Distinctive identity systems that define presence, command attention, and build lasting recognition across print and digital media.
             </p>
@@ -2970,12 +3045,12 @@
         </div>
       </div>
 
-      <!-- Category 03: Graphic Design <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Music Artwork -->
+      <!-- Category 03: Graphic Design <span class="ampersand">&amp;</span> Music Artwork -->
       <div class="pricing-category" data-service="graphic">
         <div class="pricing-category-header">
           <div><span class="category-eyebrow">Category 03</span></div>
           <div>
-            <h3 class="category-title">Graphic Design <span class="ampersand" style="font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500; display: inline-block;">&amp;</span> Music Artwork</h3>
+            <h3 class="category-title">Graphic Design <span class="ampersand">&amp;</span> Music Artwork</h3>
             <p class="category-desc">
               Editorial visual work for musical artists, authors, product launches, and cultural projects with high artistic nuance.
             </p>
@@ -3180,7 +3255,7 @@
           <span class="font-manrope text-[8px] tracking-[0.3em] uppercase text-[#1B1717]/60 font-bold mb-4">Client Perspectives</span>
           <h2 class="font-dm text-2xl md:text-3xl font-medium tracking-tight text-[#1B1717]">Kind Words</h2>
         </div>
-        <button onclick="openTestimonialModal()" class="px-6 py-3 bg-[#1B1717]/5 hover:bg-[#1B1717]/10 border border-[#1B1717]/20 text-[#1B1717] text-xs font-bold uppercase tracking-widest transition-colors md:backdrop-blur-md">
+        <button type="button" onclick="openTestimonialModal()" class="px-6 py-3 bg-[#1B1717]/5 hover:bg-[#1B1717]/10 border border-[#1B1717]/20 text-[#1B1717] text-xs font-bold uppercase tracking-widest transition-colors md:backdrop-blur-md">
           Leave a Review
         </button>
       </div>
@@ -3198,10 +3273,10 @@
 
       <!-- Navigation -->
       <div class="flex justify-center gap-6 md:gap-12 mt-4 relative z-10">
-        <button id="prev-testimonial" class="w-14 h-14 rounded-full border border-[#1B1717]/20 text-[#1B1717] flex items-center justify-center hover:bg-[#EDEBDD] hover:text-[#1B1717] transition-all duration-300 group active:scale-95 hover:scale-105">
+        <button type="button" aria-label="Previous testimonial" id="prev-testimonial" class="w-14 h-14 rounded-full border border-[#1B1717]/20 text-[#1B1717] flex items-center justify-center hover:bg-[#EDEBDD] hover:text-[#1B1717] transition-all duration-300 group active:scale-95 hover:scale-105">
           <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">west</span>
         </button>
-        <button id="next-testimonial" class="w-14 h-14 rounded-full border border-[#1B1717]/20 text-[#1B1717] flex items-center justify-center hover:bg-[#EDEBDD] hover:text-[#1B1717] transition-all duration-300 group active:scale-95 hover:scale-105">
+        <button type="button" aria-label="Next testimonial" id="next-testimonial" class="w-14 h-14 rounded-full border border-[#1B1717]/20 text-[#1B1717] flex items-center justify-center hover:bg-[#EDEBDD] hover:text-[#1B1717] transition-all duration-300 group active:scale-95 hover:scale-105">
           <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">east</span>
         </button>
       </div>
@@ -3392,14 +3467,14 @@
       <h3 class="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6 md:mb-12 text-[#1B1717]">Let's build<br>something iconic.</h3>
       <a class="inline-flex items-center gap-4 text-[8px] tracking-[0.3em] uppercase font-bold border-b-2 border-zinc-900 pb-2 hover:opacity-50 text-[#1B1717] transition-all duration-300" href="contact.html">
         Start your project
-        <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
       </a>
     </div>
 
 <!-- Footer -->
-<footer id="site-footer" style="position: relative; width: 100%; overflow: hidden; background: #0d0a08;">
+<footer id="site-footer" class="relative w-full overflow-hidden bg-[#0d0a08]">
 
-  <div id="footer-scene" style="position: relative; width: 100%;">
+  <div id="footer-scene" class="relative w-full">
 
     <!-- Responsive Footer Image: Mobile image for mobile screens, PC image for desktop screens -->
     <picture>
@@ -3407,12 +3482,22 @@
       <source media="(max-width: 768px)" srcset="/Images/Hero%20page%20mobile.-01-01.png" type="image/png">
       <source media="(min-width: 769px)" srcset="/Images/footer-pc.webp" type="image/webp">
       <source media="(min-width: 769px)" srcset="/Images/Hero%20page%20final-01.png" type="image/png">
-      <img src="/Images/footer-pc.webp" alt="Adley Fernandes" style="display: block; width: 100%; height: auto;" decoding="async" loading="lazy">
+      <img src="/Images/footer-pc.webp" alt="Adley Fernandes" class="block w-full h-auto" decoding="async" loading="lazy">
     </picture>
     <!-- OVERLAY: Subtle gradient layer at bottom to ensure footer links readability -->
-    <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 180px; background: linear-gradient(to top, rgba(13, 10, 8, 0.95) 0%, rgba(13, 10, 8, 0.7) 45%, transparent 100%); z-index: 4; pointer-events: none;"></div>
+    <div class="footer-bottom-gradient"></div>
 
     <style>
+      .footer-bottom-gradient {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 180px;
+        background: linear-gradient(to top, rgba(13, 10, 8, 0.95) 0%, rgba(13, 10, 8, 0.7) 45%, transparent 100%);
+        z-index: 4;
+        pointer-events: none;
+      }
       #footer-links-bar {
         position: absolute;
         bottom: 0;
@@ -3436,6 +3521,28 @@
         gap: 3px;
         z-index: 2;
       }
+      .footer-left-identity a {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+      .footer-left-identity a:hover {
+        opacity: 0.7;
+      }
+      .footer-left-identity p {
+        font-family: 'Switzer', -apple-system, sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+        line-height: 1.2;
+      }
       .footer-center-buttons {
         position: absolute;
         left: 50%;
@@ -3451,7 +3558,7 @@
       .footer-center-buttons a {
         display: inline-block;
         color: #ffffff !important;
-        font-family: 'Manrope', sans-serif;
+        font-family: 'Switzer', -apple-system, sans-serif;
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.22em;
@@ -3464,6 +3571,14 @@
       }
       .footer-center-buttons a:hover {
         opacity: 0.65;
+      }
+      .footer-dot-separator {
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        margin: 0 6px;
       }
       .footer-right-action {
         display: flex;
@@ -3481,13 +3596,18 @@
         background: transparent;
         color: #ffffff !important;
         text-decoration: none;
-        font-family: 'Manrope', sans-serif;
+        font-family: 'Switzer', -apple-system, sans-serif;
         font-size: 10px;
         font-weight: 600;
         letter-spacing: 0.22em;
         text-transform: uppercase;
         white-space: nowrap;
         transition: all 0.25s ease;
+      }
+      .footer-top-pill svg {
+        width: 12px;
+        height: 12px;
+        transition: transform 0.25s ease;
       }
       .footer-top-pill:hover {
         background: #ffffff !important;
@@ -3505,6 +3625,93 @@
         text-align: center;
         width: 100%;
         gap: 14px;
+      }
+      .footer-mobile-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        width: 100%;
+      }
+      .footer-mobile-nav-link {
+        display: inline-block;
+        color: #ffffff;
+        font-family: 'Switzer', -apple-system, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 6px 8px;
+      }
+      .footer-mobile-separator {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 11px;
+      }
+      .footer-mobile-top-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        border: 1.5px solid #ffffff;
+        background: transparent;
+        color: #ffffff;
+        text-decoration: none;
+        font-family: 'Switzer', -apple-system, sans-serif;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-left: 6px;
+      }
+      .footer-mobile-top-pill svg {
+        width: 10px;
+        height: 10px;
+      }
+      .footer-mobile-divider {
+        width: 100%;
+        max-width: 300px;
+        height: 1px;
+        background-color: rgba(255, 255, 255, 0.25);
+        margin: 0 auto;
+      }
+      .footer-mobile-social-link {
+        display: inline-block;
+        color: #ffffff;
+        font-family: 'Switzer', -apple-system, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 6px 8px;
+      }
+      .footer-mobile-identity {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        margin-top: 2px;
+      }
+      .footer-mobile-identity a {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .footer-mobile-identity p {
+        font-family: 'Switzer', -apple-system, sans-serif;
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+        line-height: 1.3;
       }
       @media (max-width: 860px) {
         .footer-desktop-bar { display: none !important; }
@@ -3526,10 +3733,10 @@
       <div class="footer-desktop-bar">
         <!-- Left: Studio identity & copyright -->
         <div class="footer-left-identity">
-          <a href="/" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; color: #ffffff; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: opacity 0.2s ease;">
+          <a href="/">
             Artly Studios
           </a>
-          <p style="font-family: 'Switzer', -apple-system, sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); margin: 0; line-height: 1.2;">
+          <p>
             © 2024 Artly Studios. All rights reserved.
           </p>
         </div>
@@ -3542,7 +3749,7 @@
           <a href="privacy-policy.html">
             Privacy Policy
           </a>
-          <span style="display: inline-block; width: 4px; height: 4px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.5); margin: 0 6px;" aria-hidden="true"></span>
+          <span class="footer-dot-separator" aria-hidden="true"></span>
           <a href="https://www.linkedin.com/in/adley-fernandes-968688228/" target="_blank" rel="noopener">
             LinkedIn
           </a>
@@ -3558,7 +3765,7 @@
         <div class="footer-right-action">
           <a href="#top" class="footer-top-pill">
             <span>Back to top</span>
-            <svg style="width: 12px; height: 12px; transition: transform 0.25s ease;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="19" x2="12" y2="5"></line>
               <polyline points="5 12 12 5 19 12"></polyline>
             </svg>
@@ -3569,17 +3776,17 @@
       <!-- MOBILE VIEW (< 861px): Fully Centered with Generous Spacing -->
       <div class="footer-mobile-container">
         <!-- Row 1: Nav buttons + Top pill -->
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; width: 100%;">
-          <a href="contact.html" style="display: inline-block; color: #ffffff; font-family: 'Switzer', -apple-system, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 6px 8px;">
+        <div class="footer-mobile-row">
+          <a href="contact.html" class="footer-mobile-nav-link">
             Contact
           </a>
-          <span style="color: rgba(255, 255, 255, 0.4); font-size: 11px;">·</span>
-          <a href="privacy-policy.html" style="display: inline-block; color: #ffffff; font-family: 'Switzer', -apple-system, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 6px 8px;">
+          <span class="footer-mobile-separator">·</span>
+          <a href="privacy-policy.html" class="footer-mobile-nav-link">
             Privacy Policy
           </a>
-          <a href="#top" class="footer-top-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9999px; border: 1.5px solid #ffffff; background: transparent; color: #ffffff; text-decoration: none; font-family: 'Switzer', -apple-system, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-left: 6px;">
+          <a href="#top" class="footer-mobile-top-pill">
             <span>Top</span>
-            <svg style="width: 10px; height: 10px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="19" x2="12" y2="5"></line>
               <polyline points="5 12 12 5 19 12"></polyline>
             </svg>
@@ -3587,27 +3794,27 @@
         </div>
 
         <!-- Hairline Divider -->
-        <div style="width: 100%; max-width: 300px; height: 1px; background-color: rgba(255, 255, 255, 0.25); margin: 0 auto;" aria-hidden="true"></div>
+        <div class="footer-mobile-divider" aria-hidden="true"></div>
 
         <!-- Row 2: Social Links -->
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; width: 100%;">
-          <a href="https://www.linkedin.com/in/adley-fernandes-968688228/" target="_blank" rel="noopener" style="display: inline-block; color: #ffffff; font-family: 'Switzer', -apple-system, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 6px 8px;">
+        <div class="footer-mobile-row">
+          <a href="https://www.linkedin.com/in/adley-fernandes-968688228/" target="_blank" rel="noopener" class="footer-mobile-social-link">
             LinkedIn
           </a>
-          <a href="https://twitter.com" target="_blank" rel="noopener" class="footer-twitter-link" style="display: inline-block; color: #ffffff; font-family: 'Switzer', -apple-system, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 6px 8px;">
+          <a href="https://twitter.com" target="_blank" rel="noopener" class="footer-twitter-link footer-mobile-social-link">
             Twitter
           </a>
-          <a href="https://www.instagram.com/adleyfernz.10/" target="_blank" rel="noopener" style="display: inline-block; color: #ffffff; font-family: 'Switzer', -apple-system, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 6px 8px;">
+          <a href="https://www.instagram.com/adleyfernz.10/" target="_blank" rel="noopener" class="footer-mobile-social-link">
             Instagram
           </a>
         </div>
 
         <!-- Row 3: Studio Identity & Copyright -->
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 2px;">
-          <a href="/" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; color: #ffffff; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;">
+        <div class="footer-mobile-identity">
+          <a href="/">
             Artly Studios
           </a>
-          <p style="font-family: 'Switzer', -apple-system, sans-serif; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); margin: 0; line-height: 1.3;">
+          <p>
             © 2024 Artly Studios. All rights reserved.
           </p>
         </div>
@@ -3771,7 +3978,7 @@
   function buildStars(rating) {
     const n = Math.min(5, Math.max(1, parseInt(rating) || 5));
     return Array.from({length: n}, () =>
-      `<span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>`
+      `<span class="material-symbols-outlined icon-fill">star</span>`
     ).join('');
   }
 
@@ -4158,7 +4365,7 @@
     </div>
 
     <!-- Close Button -->
-    <button onclick="closeCaseStudy()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
+    <button type="button" aria-label="Close case study" onclick="closeCaseStudy()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
       <span class="material-symbols-outlined transition-transform duration-500 group-hover:rotate-90">close</span>
     </button>
   </div>
@@ -4168,7 +4375,7 @@
   <div class="bg-zinc-900 border border-white/10 w-full max-w-lg p-8 relative transform scale-95 transition-transform duration-500" id="testimonial-modal-content">
     
     <!-- Close Button -->
-    <button onclick="closeTestimonialModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors">
+    <button type="button" aria-label="Close testimonial modal" onclick="closeTestimonialModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors">
       <span class="material-symbols-outlined text-sm">close</span>
     </button>
 
@@ -4194,19 +4401,19 @@
         <label class="block text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Rating</label>
         <div class="flex items-center gap-2">
           <button type="button" class="star-btn text-zinc-600 text-2xl transition-colors hover:scale-110" data-val="1" aria-label="1 star">
-            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined icon-fill">star</span>
           </button>
           <button type="button" class="star-btn text-yellow-400 text-2xl transition-colors hover:scale-110" data-val="2" aria-label="2 stars">
-            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined icon-fill">star</span>
           </button>
           <button type="button" class="star-btn text-yellow-400 text-2xl transition-colors hover:scale-110" data-val="3" aria-label="3 stars">
-            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined icon-fill">star</span>
           </button>
           <button type="button" class="star-btn text-yellow-400 text-2xl transition-colors hover:scale-110" data-val="4" aria-label="4 stars">
-            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined icon-fill">star</span>
           </button>
           <button type="button" class="star-btn text-yellow-400 text-2xl transition-colors hover:scale-110" data-val="5" aria-label="5 stars">
-            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined icon-fill">star</span>
           </button>
         </div>
         <input type="hidden" id="test-rating" value="5">
@@ -4225,11 +4432,11 @@
 
     <!-- Success Message -->
     <div id="testimonial-success" class="hidden flex-col items-center justify-center text-center py-4 md:py-8">
-      <span class="material-symbols-outlined text-5xl text-green-400 mb-4" style="font-variation-settings:'FILL' 1;">check_circle</span>
+      <span class="material-symbols-outlined icon-fill text-5xl text-green-400 mb-4">check_circle</span>
       <h4 class="text-xl font-bold text-white mb-2">Thank you! 🙌</h4>
       <p class="text-sm text-zinc-400 mb-1">Your review is now live on the site.</p>
       <p class="text-xs text-zinc-600">Scroll the slider to see it appear.</p>
-      <button onclick="closeTestimonialModal()" class="mt-6 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold uppercase tracking-widest transition-colors">Close</button>
+      <button type="button" onclick="closeTestimonialModal()" class="mt-6 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold uppercase tracking-widest transition-colors">Close</button>
     </div>
 
   </div>
@@ -4239,19 +4446,19 @@
 <div id="guidelines-modal" class="fixed inset-0 z-[200] bg-[#1B1717] hidden flex flex-col overflow-y-auto no-scrollbar scroll-smooth">
   <!-- Scroll Controls -->
   <div class="fixed top-1/2 right-4 md:right-8 -translate-y-1/2 z-[210] flex flex-col gap-4">
-    <button onclick="scrollModalUp()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
+    <button type="button" aria-label="Scroll up" onclick="scrollModalUp()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
       <span class="material-symbols-outlined">arrow_upward</span>
     </button>
-    <button onclick="shareProject()" class="w-10 h-10 md:w-12 md:h-12 bg-[#1B1717] text-white hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center transition-all shadow-sm active:scale-95 hover:scale-105" title="Share Project">
+    <button type="button" onclick="shareProject()" class="w-10 h-10 md:w-12 md:h-12 bg-[#1B1717] text-white hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center transition-all shadow-sm active:scale-95 hover:scale-105" title="Share Project">
       <span class="material-symbols-outlined">share</span>
     </button>
-    <button onclick="scrollModalDown()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
+    <button type="button" aria-label="Scroll down" onclick="scrollModalDown()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
       <span class="material-symbols-outlined">arrow_downward</span>
     </button>
   </div>
 
   <!-- Close Button -->
-  <button onclick="closeGuidelines()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
+  <button type="button" aria-label="Close guidelines" onclick="closeGuidelines()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
     <span class="material-symbols-outlined transition-transform duration-500 group-hover:rotate-90">close</span>
   </button>
 
@@ -4452,7 +4659,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fitClass = 'object-cover bg-[#1B1717]';
     const media = mediaPath.endsWith('.mp4') 
       ? `<video aria-hidden="true" preload="none" src="${mediaPath}" autoplay muted loop playsinline class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]"></video>`
-      : `<img src="${mediaPath}" class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]" loading="lazy" decoding="async">`;
+      : `<img src="${mediaPath}" alt="" class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]" loading="lazy" decoding="async">`;
 
     if (type === 'desktop') {
       return `
@@ -4527,7 +4734,7 @@ document.addEventListener('DOMContentLoaded', () => {
           #case-study-content h1, #case-study-content h2, #case-study-content h3 { font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
         </style>
         <!-- Section 1: Intro -->
-        <section class="flex flex-col items-center justify-center px-6 text-center space-y-8 md:space-y-16" style="min-height: calc(var(--vh, 1svh) * 100);">
+        <section class="flex flex-col items-center justify-center px-6 text-center space-y-8 md:space-y-16 min-h-[calc(var(--vh,1svh)*100)]">
           <div class="benner-reveal overflow-hidden">
             <span class="text-[8px] tracking-[0.5em] uppercase text-zinc-400 font-bold block mb-4 md:mb-8">Section 01 — Intro</span>
             <h1 class="text-4xl md:text-[12rem] font-normal tracking-tighter leading-[0.85] text-white mb-4 md:mb-12">Benner<br/>Tea Co.</h1>
@@ -4713,7 +4920,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const content = document.getElementById('case-study-content');
 
     content.innerHTML = `
-      <div class="w-full bg-[#1B1717] pb-32 md:pb-64 font-sans overflow-x-hidden" style="min-height: calc(var(--vh, 1svh) * 100);">
+      <div class="w-full bg-[#1B1717] pb-32 md:pb-64 font-sans overflow-x-hidden min-h-[calc(var(--vh,1svh)*100)]">
         <style>
           #case-study-content { font-family: 'Switzer', -apple-system, sans-serif !important; }
           #case-study-content h1, #case-study-content h2, #case-study-content h3 { font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }

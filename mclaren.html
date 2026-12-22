@@ -178,14 +178,14 @@
       <div class="w-full min-h-[50vh] md:min-h-[80vh] flex items-center justify-center mb-4 md:mb-8">
         <img src="Images/ART%20work/IMG_9844 (2).webp" class="w-full h-auto max-h-[80vh] object-contain" alt="McLaren Sketch" loading="lazy" decoding="async">
       </div>
-      <button onclick="document.getElementById('mclaren-modal').showModal()" class="inline-flex items-center gap-4 bg-[#EDEBDD] text-[#1B1717] px-4 md:px-8 py-4 text-[8px] uppercase font-bold tracking-widest hover:bg-zinc-200 transition-colors">
+      <button type="button" onclick="document.getElementById('mclaren-modal').showModal()" class="inline-flex items-center gap-4 bg-[#EDEBDD] text-[#1B1717] px-4 md:px-8 py-4 text-[8px] uppercase font-bold tracking-widest hover:bg-zinc-200 transition-colors">
         View All Sketches
         <span class="material-symbols-outlined text-sm">open_in_full</span>
       </button>
 
       <dialog id="mclaren-modal" class="backdrop:bg-black/95 w-[95vw] max-w-[1800px] h-[95vh] bg-transparent border-0 p-0 m-auto focus:outline-none overflow-y-auto">
         <div class="sticky top-0 right-0 flex justify-end p-4 pointer-events-none">
-          <button onclick="document.getElementById('mclaren-modal').close()" class="bg-white/10 hover:bg-white/20 text-white p-3 rounded-full md:backdrop-blur-md pointer-events-auto transition-colors focus:outline-none">
+          <button type="button" aria-label="Close sketches modal" onclick="document.getElementById('mclaren-modal').close()" class="bg-white/10 hover:bg-white/20 text-white p-3 rounded-full md:backdrop-blur-md pointer-events-auto transition-colors focus:outline-none">
             <span class="material-symbols-outlined text-xl block">close</span>
           </button>
         </div>
@@ -243,7 +243,7 @@
       <h3 class="text-[clamp(2.5rem,6vw,5rem)] font-normal tracking-tighter mb-6 md:mb-12 text-white">Let's build<br/>something iconic.</h3>
       <a class="inline-flex items-center gap-4 text-[8px] tracking-[0.3em] uppercase font-bold border-b-2 border-zinc-900 pb-2 hover:opacity-50 text-white transition-all duration-300" href="contact.html">
         Start your project
-        <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
       </a>
     </div>
 
@@ -888,7 +888,7 @@
     </div>
 
     <!-- Close Button -->
-    <button onclick="closeCaseStudy()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
+    <button type="button" aria-label="Close case study" onclick="closeCaseStudy()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
       <span class="material-symbols-outlined transition-transform duration-500 group-hover:rotate-90">close</span>
     </button>
   </div>
@@ -898,7 +898,7 @@
   <div class="bg-zinc-900 border border-white/10 w-full max-w-lg p-8 relative transform scale-95 transition-transform duration-500" id="testimonial-modal-content">
     
     <!-- Close Button -->
-    <button onclick="closeTestimonialModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors">
+    <button type="button" aria-label="Close testimonial modal" onclick="closeTestimonialModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors">
       <span class="material-symbols-outlined text-sm">close</span>
     </button>
 
@@ -945,7 +945,7 @@
       <span class="material-symbols-outlined text-4xl text-green-500 mb-4">check_circle</span>
       <h4 class="text-xl font-bold text-white mb-2">Thank you!</h4>
       <p class="text-sm text-zinc-400">Your testimonial has been securely sent to Adley.</p>
-      <button onclick="closeTestimonialModal()" class="mt-4 md:mt-8 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold uppercase tracking-widest transition-colors">Close</button>
+      <button type="button" onclick="closeTestimonialModal()" class="mt-4 md:mt-8 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold uppercase tracking-widest transition-colors">Close</button>
     </div>
 
   </div>
@@ -955,19 +955,19 @@
 <div id="guidelines-modal" class="fixed inset-0 z-[200] bg-[#1B1717] hidden flex flex-col overflow-y-auto no-scrollbar scroll-smooth">
   <!-- Scroll Controls -->
   <div class="fixed top-1/2 right-4 md:right-8 -translate-y-1/2 z-[210] flex flex-col gap-4">
-    <button onclick="scrollModalUp()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
+    <button type="button" aria-label="Scroll up" onclick="scrollModalUp()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
       <span class="material-symbols-outlined">arrow_upward</span>
     </button>
-    <button onclick="shareProject()" class="w-10 h-10 md:w-12 md:h-12 bg-[#1B1717] text-white hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center transition-all shadow-sm active:scale-95 hover:scale-105" title="Share Project">
+    <button type="button" onclick="shareProject()" class="w-10 h-10 md:w-12 md:h-12 bg-[#1B1717] text-white hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center transition-all shadow-sm active:scale-95 hover:scale-105" title="Share Project">
       <span class="material-symbols-outlined">share</span>
     </button>
-    <button onclick="scrollModalDown()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
+    <button type="button" aria-label="Scroll down" onclick="scrollModalDown()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
       <span class="material-symbols-outlined">arrow_downward</span>
     </button>
   </div>
 
   <!-- Close Button -->
-  <button onclick="closeGuidelines()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
+  <button type="button" aria-label="Close guidelines" onclick="closeGuidelines()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
     <span class="material-symbols-outlined transition-transform duration-500 group-hover:rotate-90">close</span>
   </button>
 
@@ -1081,35 +1081,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script>
-else {
-          textEl.innerHTML += textStr.charAt(i);
-          i++;
-          setTimeout(typeWriter, 50);
-        }
-      } else {
-        cursorEl.classList.remove("animate-pulse-cursor");
-        cursorEl.style.display = "none";
-        
-        setTimeout(() => {
-          gsap.to(preloader, {
-            opacity: 0,
-            duration: 0.7,
-            ease: "power2.inOut",
-            onComplete: () => {
-              preloader.style.display = "none";
-              document.body.classList.remove("overflow-hidden");
-
-              if(typeof ScrollTrigger !== 'undefined') {
-                ScrollTrigger.refresh();
-              }
-            }
-          });
-        }, 400);
-      }
-    }
-    
-    setTimeout(typeWriter, 50);
-  }
 
   // --- Smart Audio Logic (Runs regardless of intro state) ---
   function initSmartAudio() {
@@ -1216,7 +1187,7 @@ else {
     const fitClass = 'object-cover bg-[#1B1717]';
     const media = mediaPath.endsWith('.mp4') 
       ? `<video aria-hidden="true" preload="none" src="${mediaPath}" autoplay muted loop playsinline class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]"></video>`
-      : `<img src="${mediaPath}" class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]" loading="lazy" decoding="async">`;
+      : `<img src="${mediaPath}" alt="" class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]" loading="lazy" decoding="async">`;
 
     if (type === 'desktop') {
       return `
@@ -1291,7 +1262,7 @@ else {
           #case-study-content h1, #case-study-content h2, #case-study-content h3 { font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
         </style>
         <!-- Section 1: Intro -->
-        <section class="flex flex-col items-center justify-center px-6 text-center space-y-8 md:space-y-16" style="min-height: calc(var(--vh, 1svh) * 100);">
+        <section class="flex flex-col items-center justify-center px-6 text-center space-y-8 md:space-y-16 min-h-[calc(var(--vh,1svh)*100)]">
           <div class="benner-reveal overflow-hidden">
             <span class="text-[8px] tracking-[0.5em] uppercase text-zinc-400 font-bold block mb-4 md:mb-8">Section 01 — Intro</span>
             <h1 class="text-4xl md:text-[12rem] font-normal tracking-tighter leading-[0.85] text-white mb-4 md:mb-12">Benner<br/>Tea Co.</h1>
@@ -1477,7 +1448,7 @@ else {
     const content = document.getElementById('case-study-content');
 
     content.innerHTML = `
-      <div class="w-full bg-[#1B1717] pb-32 md:pb-64 font-sans overflow-x-hidden" style="min-height: calc(var(--vh, 1svh) * 100);">
+      <div class="w-full bg-[#1B1717] pb-32 md:pb-64 font-sans overflow-x-hidden min-h-[calc(var(--vh,1svh)*100)]">
         <style>
           #case-study-content { font-family: Arial, sans-serif !important; }
           #case-study-content h1, #case-study-content h2, #case-study-content h3 { font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
@@ -1923,7 +1894,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <!-- ==============================================
        FLOATING INDICATOR CUBE
   ============================================== -->
-  <div id="floating-indicator-container" class="fixed top-[20%] md:top-[30%] right-4 md:right-8 z-[500] w-[90px] h-[90px] md:w-[140px] md:h-[140px] pointer-events-none opacity-0 invisible" style="will-change: transform, opacity; transform: translateX(100vw);">
+  <div id="floating-indicator-container" class="fixed top-[20%] md:top-[30%] right-4 md:right-8 z-[500] w-[90px] h-[90px] md:w-[140px] md:h-[140px] pointer-events-none opacity-0 invisible will-change-[transform,opacity] translate-x-[100vw]">
   </div>
 
   <script type="module">
@@ -2097,6 +2068,5 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 
   <script src="/cursor.js" defer></script>
-</div>
     <script src="/transitions.js"></script>
 </body></html>

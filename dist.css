@@ -1748,6 +1748,10 @@ h1.tracking-tighter, h2.tracking-tighter, h3.tracking-tighter, h4.tracking-tight
   min-height: 50vh;
 }
 
+.min-h-\[calc\(var\(--vh\2c 1svh\)\*100\)\]{
+  min-height: calc(var(--vh,1svh) * 100);
+}
+
 .w-10{
   width: 2.5rem;
 }
@@ -1842,6 +1846,11 @@ h1.tracking-tighter, h2.tracking-tighter, h3.tracking-tighter, h4.tracking-tight
 
 .w-full{
   width: 100%;
+}
+
+.w-max{
+  width: -moz-max-content;
+  width: max-content;
 }
 
 .min-w-0{
@@ -1964,6 +1973,11 @@ h1.tracking-tighter, h2.tracking-tighter, h3.tracking-tighter, h4.tracking-tight
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.translate-x-\[100vw\]{
+  --tw-translate-x: 100vw;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .translate-y-0{
   --tw-translate-y: 0px;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -2028,6 +2042,10 @@ h1.tracking-tighter, h2.tracking-tighter, h3.tracking-tighter, h4.tracking-tight
 
 .resize{
   resize: both;
+}
+
+.scroll-mt-\[100px\]{
+  scroll-margin-top: 100px;
 }
 
 .appearance-none{
@@ -2614,6 +2632,10 @@ h1.tracking-tighter, h2.tracking-tighter, h3.tracking-tighter, h4.tracking-tight
   background-image: linear-gradient(to top right, var(--tw-gradient-stops));
 }
 
+.bg-none{
+  background-image: none;
+}
+
 .from-\[\#2a2a2a\]{
   --tw-gradient-from: #2a2a2a var(--tw-gradient-from-position);
   --tw-gradient-to: rgb(42 42 42 / 0) var(--tw-gradient-to-position);
@@ -3064,6 +3086,14 @@ h1.tracking-tighter, h2.tracking-tighter, h3.tracking-tighter, h4.tracking-tight
 
 .text-\[13px\]{
   font-size: 13px;
+}
+
+.text-\[14px\]{
+  font-size: 14px;
+}
+
+.text-\[18px\]{
+  font-size: 18px;
 }
 
 .text-\[3rem\]{
@@ -3644,6 +3674,14 @@ h1.tracking-tighter, h2.tracking-tighter, h3.tracking-tighter, h4.tracking-tight
 
 .ease-out{
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.will-change-\[transform\2c opacity\]{
+  will-change: transform,opacity;
+}
+
+.will-change-transform{
+  will-change: transform;
 }
 
 .object-left {

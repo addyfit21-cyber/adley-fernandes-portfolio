@@ -194,7 +194,7 @@
                 <svg class="w-5 h-5 text-[#1B1717] opacity-80" viewBox="0 0 24 24" fill="currentColor"><path d="M17.057 10.125c-.011-2.39 1.954-3.534 2.046-3.593-1.111-1.623-2.833-1.844-3.443-1.869-1.458-.148-2.846.858-3.586.858-.74 0-1.896-.838-3.13-.814-1.62.024-3.114.942-3.95 2.392-1.688 2.925-.43 7.247 1.206 9.613.801 1.157 1.752 2.457 3.003 2.41 1.205-.047 1.66-.778 3.117-.778 1.458 0 1.868.778 3.14.754 1.302-.023 2.128-1.176 2.924-2.341.92-1.344 1.301-2.645 1.321-2.712-.028-.013-2.538-.973-2.565-3.864zM14.654 4.542c.655-.794 1.096-1.897.975-3.002-.949.038-2.099.632-2.781 1.426-.612.712-1.147 1.838-1.002 2.917.952.125 2.15-.55 2.808-1.341z"/></svg>
               </div>
               <div class="relative w-[30%] h-[80px] flex justify-center mt-[-4px]">
-                <div class="w-full h-full bg-gradient-to-br from-[#d1d5db] via-[#9ca3af] to-[#6b7280]" style="clip-path:polygon(18% 0%,82% 0%,100% 100%,0% 100%)"></div>
+                <div class="w-full h-full bg-gradient-to-br from-[#d1d5db] via-[#9ca3af] to-[#6b7280] [clip-path:polygon(18%_0%,82%_0%,100%_100%,0%_100%)]"></div>
               </div>
               <div class="w-[45%] h-[10px] bg-gradient-to-b from-[#d1d5db] via-[#9ca3af] to-[#4b5563] rounded-full mt-[-8px] shadow-lg"></div>
             </div>
@@ -294,7 +294,7 @@
       <h3 class="text-[clamp(2.5rem,6vw,5rem)] font-normal tracking-tighter mb-6 md:mb-12 text-white">Let's build<br/>something iconic.</h3>
       <a class="inline-flex items-center gap-4 text-[8px] tracking-[0.3em] uppercase font-bold border-b-2 border-zinc-900 pb-2 hover:opacity-50 text-white transition-all duration-300" href="contact.html">
         Start your project
-        <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
       </a>
     </div>
 
@@ -939,7 +939,7 @@
     </div>
 
     <!-- Close Button -->
-    <button onclick="closeCaseStudy()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
+    <button type="button" aria-label="Close case study" onclick="closeCaseStudy()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
       <span class="material-symbols-outlined transition-transform duration-500 group-hover:rotate-90">close</span>
     </button>
   </div>
@@ -949,7 +949,7 @@
   <div class="bg-zinc-900 border border-white/10 w-full max-w-lg p-8 relative transform scale-95 transition-transform duration-500" id="testimonial-modal-content">
     
     <!-- Close Button -->
-    <button onclick="closeTestimonialModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors">
+    <button type="button" aria-label="Close testimonial modal" onclick="closeTestimonialModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors">
       <span class="material-symbols-outlined text-sm">close</span>
     </button>
 
@@ -996,7 +996,7 @@
       <span class="material-symbols-outlined text-4xl text-green-500 mb-4">check_circle</span>
       <h4 class="text-xl font-bold text-white mb-2">Thank you!</h4>
       <p class="text-sm text-zinc-400">Your testimonial has been securely sent to Adley.</p>
-      <button onclick="closeTestimonialModal()" class="mt-4 md:mt-8 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold uppercase tracking-widest transition-colors">Close</button>
+      <button type="button" onclick="closeTestimonialModal()" class="mt-4 md:mt-8 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold uppercase tracking-widest transition-colors">Close</button>
     </div>
 
   </div>
@@ -1006,19 +1006,19 @@
 <div id="guidelines-modal" class="fixed inset-0 z-[200] bg-[#1B1717] hidden flex flex-col overflow-y-auto no-scrollbar scroll-smooth">
   <!-- Scroll Controls -->
   <div class="fixed top-1/2 right-4 md:right-8 -translate-y-1/2 z-[210] flex flex-col gap-4">
-    <button onclick="scrollModalUp()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
+    <button type="button" aria-label="Scroll up" onclick="scrollModalUp()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
       <span class="material-symbols-outlined">arrow_upward</span>
     </button>
-    <button onclick="shareProject()" class="w-10 h-10 md:w-12 md:h-12 bg-[#1B1717] text-white hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center transition-all shadow-sm active:scale-95 hover:scale-105" title="Share Project">
+    <button type="button" onclick="shareProject()" class="w-10 h-10 md:w-12 md:h-12 bg-[#1B1717] text-white hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center transition-all shadow-sm active:scale-95 hover:scale-105" title="Share Project">
       <span class="material-symbols-outlined">share</span>
     </button>
-    <button onclick="scrollModalDown()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
+    <button type="button" aria-label="Scroll down" onclick="scrollModalDown()" class="w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all shadow-sm">
       <span class="material-symbols-outlined">arrow_downward</span>
     </button>
   </div>
 
   <!-- Close Button -->
-  <button onclick="closeGuidelines()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
+  <button type="button" aria-label="Close guidelines" onclick="closeGuidelines()" class="fixed top-6 right-6 md:top-8 md:right-8 z-[210] w-10 h-10 md:w-12 md:h-12 bg-white/5 hover:bg-white/10 md:backdrop-blur-md flex items-center justify-center text-white transition-all group shadow-sm">
     <span class="material-symbols-outlined transition-transform duration-500 group-hover:rotate-90">close</span>
   </button>
 
@@ -1132,35 +1132,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script>
-else {
-          textEl.innerHTML += textStr.charAt(i);
-          i++;
-          setTimeout(typeWriter, 50);
-        }
-      } else {
-        cursorEl.classList.remove("animate-pulse-cursor");
-        cursorEl.style.display = "none";
-        
-        setTimeout(() => {
-          gsap.to(preloader, {
-            opacity: 0,
-            duration: 0.7,
-            ease: "power2.inOut",
-            onComplete: () => {
-              preloader.style.display = "none";
-              document.body.classList.remove("overflow-hidden");
-
-              if(typeof ScrollTrigger !== 'undefined') {
-                ScrollTrigger.refresh();
-              }
-            }
-          });
-        }, 400);
-      }
-    }
-    
-    setTimeout(typeWriter, 50);
-  }
 
   // --- Smart Audio Logic (Runs regardless of intro state) ---
   function initSmartAudio() {
@@ -1267,7 +1238,7 @@ else {
     const fitClass = 'object-cover bg-[#1B1717]';
     const media = mediaPath.endsWith('.mp4') 
       ? `<video aria-hidden="true" preload="none" src="${mediaPath}" autoplay muted loop playsinline class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]"></video>`
-      : `<img src="${mediaPath}" class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]" loading="lazy" decoding="async">`;
+      : `<img src="${mediaPath}" alt="" class="absolute inset-0 w-full h-full ${fitClass} [clip-path:inset(0px_round_1.8rem)]" loading="lazy" decoding="async">`;
 
     if (type === 'desktop') {
       return `
@@ -1342,7 +1313,7 @@ else {
           #case-study-content h1, #case-study-content h2, #case-study-content h3 { font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
         </style>
         <!-- Section 1: Intro -->
-        <section class="flex flex-col items-center justify-center px-6 text-center space-y-8 md:space-y-16" style="min-height: calc(var(--vh, 1svh) * 100);">
+        <section class="flex flex-col items-center justify-center px-6 text-center space-y-8 md:space-y-16 min-h-[calc(var(--vh,1svh)*100)]">
           <div class="benner-reveal overflow-hidden">
             <span class="text-[8px] tracking-[0.5em] uppercase text-zinc-400 font-bold block mb-4 md:mb-8">Section 01 — Intro</span>
             <h1 class="text-4xl md:text-[12rem] font-normal tracking-tighter leading-[0.85] text-white mb-4 md:mb-12">Benner<br/>Tea Co.</h1>
@@ -1528,7 +1499,7 @@ else {
     const content = document.getElementById('case-study-content');
 
     content.innerHTML = `
-      <div class="w-full bg-[#1B1717] pb-32 md:pb-64 font-sans overflow-x-hidden" style="min-height: calc(var(--vh, 1svh) * 100);">
+      <div class="w-full bg-[#1B1717] pb-32 md:pb-64 font-sans overflow-x-hidden min-h-[calc(var(--vh,1svh)*100)]">
         <style>
           #case-study-content { font-family: Arial, sans-serif !important; }
           #case-study-content h1, #case-study-content h2, #case-study-content h3 { font-family: 'Body Grotesque', 'Body Grotesque Slim', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
@@ -1974,7 +1945,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <!-- ==============================================
        FLOATING INDICATOR CUBE
   ============================================== -->
-  <div id="floating-indicator-container" class="fixed top-[20%] md:top-[30%] right-4 md:right-8 z-[500] w-[90px] h-[90px] md:w-[140px] md:h-[140px] pointer-events-none opacity-0 invisible" style="will-change: transform, opacity; transform: translateX(100vw);">
+  <div id="floating-indicator-container" class="fixed top-[20%] md:top-[30%] right-4 md:right-8 z-[500] w-[90px] h-[90px] md:w-[140px] md:h-[140px] pointer-events-none opacity-0 invisible will-change-[transform,opacity] translate-x-[100vw]">
   </div>
 
   <script type="module">
@@ -2148,6 +2119,5 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 
   <script src="/cursor.js" defer></script>
-</div>
     <script src="/transitions.js"></script>
 </body></html>

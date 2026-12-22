@@ -199,7 +199,7 @@
 
   </nav>
 
-<main class="pt-24 sm:pt-28 md:pt-36 pb-16 md:pb-24 px-5 sm:px-8 md:px-16 lg:px-24 bg-[#EDEBDD]" style="min-height: calc(var(--vh, 1svh) * 100);">
+<main class="pt-24 sm:pt-28 md:pt-36 pb-16 md:pb-24 px-5 sm:px-8 md:px-16 lg:px-24 bg-[#EDEBDD] min-h-[calc(var(--vh,1svh)*100)]">
   <div class="max-w-7xl mx-auto">
     <!-- Header Statement -->
     <section class="mb-10 sm:mb-16 md:mb-24 lg:mb-32" id="contact-top">
@@ -246,7 +246,7 @@
         <form id="inquiry-form" class="space-y-10 sm:space-y-12 md:space-y-16" novalidate>
           <!-- Service type (pre-filled from URL) -->
           <div class="relative group">
-            <select id="service" name="service" style="background-image: none;" class="block w-full px-0 py-3 sm:py-4 bg-transparent border-t-0 border-x-0 border-b border-black focus:ring-0 focus:border-black transition-colors duration-500 font-manrope text-base sm:text-lg outline-none appearance-none cursor-pointer text-[#1B1717] font-bold">
+            <select id="service" name="service" aria-label="Service type" class="block w-full px-0 py-3 sm:py-4 bg-transparent bg-none border-t-0 border-x-0 border-b border-black focus:ring-0 focus:border-black transition-colors duration-500 font-manrope text-base sm:text-lg outline-none appearance-none cursor-pointer text-[#1B1717] font-bold">
               <option value="">How can I help you?</option>
               <option value="web">Website Design</option>
               <option value="branding">Graphic Design</option>
@@ -307,7 +307,7 @@
 
 <!-- Success Toast -->
 <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-8 sm:right-8 bg-[#1B1717] text-white px-6 sm:px-8 py-4 sm:py-5 font-manrope text-xs sm:text-sm tracking-widest uppercase flex items-center justify-center sm:justify-start gap-4 z-50 shadow-2xl">
-  <span class="material-symbols-outlined" style="font-size:18px;">check_circle</span>
+  <span class="material-symbols-outlined text-[18px]">check_circle</span>
   Inquiry submitted – we'll be in touch.
 </div>
 

@@ -86,7 +86,9 @@
     }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.8; letter-spacing: normal; word-spacing: normal; -webkit-font-smoothing: antialiased; }
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 3rem; background: rgba(13,11,9,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 3rem; background: rgba(13,11,9,0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .pp-section-last { border-bottom: none; }
+    .pp-brand-strong { color: rgba(255,255,255,0.85); }
     .nav-logo { font-family: var(--font-head); font-weight: 400; font-size: 1.1rem; letter-spacing: 0.05em; color: #fff; text-decoration: none; }
     .nav-back { font-family: var(--font); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
     .nav-back:hover { color: #fff; }
@@ -288,13 +290,13 @@
       </div>
     </div>
 
-    <div class="pp-section" style="border-bottom:none;">
+    <div class="pp-section pp-section-last">
       <span class="section-num">11</span>
       <div>
         <p class="section-title">Contact Information</p>
         <p>If you have any questions about this Privacy Policy or how your information is handled, please contact:</p>
         <div class="contact-block">
-          <p><strong style="color:rgba(255,255,255,0.85);">Artly Studios</strong></p>
+          <p><strong class="pp-brand-strong">Artly Studios</strong></p>
           <p>Designer: Adley Fernandes</p>
           <p>Email: <a href="mailto:addyfit21@gmail.com">addyfit21@gmail.com</a></p>
           <p>Website: <a href="https://adleyportfolio.in" target="_blank" rel="noopener">adleyportfolio.in</a></p>
