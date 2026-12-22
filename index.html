@@ -468,14 +468,14 @@
 <!-- Local CSS (built via Vite/Tailwind) -->
 
 <style id="anim-prehide">
-  html.anim-ready main h2:not(#hero h2):not(.skill-item h2):not(#services h2):not(.hero-marquee h2) .aw {
+  html.anim-ready main h2:not(#hero h2):not(.skill-item h2):not(#services h2):not(.hero-marquee h2) .aw:not(.anim-done) {
     opacity: 0;
     transform: translateY(42px);
     will-change: transform, opacity;
   }
-  html.anim-ready main .fade-enter-card,
-  html.anim-ready #categories-grid .grid > a.group,
-  html.anim-ready #logo-design .grid > a.group {
+  html.anim-ready main .fade-enter-card:not(.anim-done),
+  html.anim-ready #categories-grid .grid > a.group:not(.anim-done),
+  html.anim-ready #logo-design .grid > a.group:not(.anim-done) {
     opacity: 0;
     transform: translateY(54px) scale(0.96);
     will-change: transform, opacity;
@@ -4544,7 +4544,10 @@ document.addEventListener('DOMContentLoaded', () => {
           duration: 1.0,
           ease: 'expo.out',
           force3D: true,
-          clearProps: 'will-change'
+          onComplete: () => {
+            card.classList.add('anim-done');
+            gsap.set(card, { clearProps: 'will-change,transform' });
+          }
         });
       }
     });

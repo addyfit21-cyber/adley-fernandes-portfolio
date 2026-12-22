@@ -63,7 +63,10 @@
           y: 0, opacity: 1, scale: 1,
           duration: 1.0, ease: 'expo.out', force3D: true,
           stagger: { each: 0.1, ease: 'power1.inOut', from: 'start' },
-          clearProps: 'will-change'
+          onComplete: function () {
+            arr.forEach(function (el) { el.classList.add('anim-done'); });
+            gsap.set(arr, { clearProps: 'will-change,transform' });
+          }
         });
       }
     });
@@ -118,13 +121,16 @@
         once: true,
         fastScrollEnd: true,
         onEnter: function () {
-          words.forEach(promote);
+          Array.prototype.forEach.call(words, promote);
           gsap.to(words, {
             y: 0, opacity: 1,
             duration: isMobile ? 0.75 : 0.9,
             ease: 'expo.out', force3D: true,
             stagger: { each: isMobile ? 0.032 : 0.04, ease: 'power1.inOut' },
-            clearProps: 'will-change,transform'
+            onComplete: function () {
+              Array.prototype.forEach.call(words, function (w) { w.classList.add('anim-done'); });
+              gsap.set(words, { clearProps: 'will-change,transform' });
+            }
           });
         }
       });
@@ -176,7 +182,10 @@
             duration: isMobile ? 0.75 : 0.9,
             ease: 'expo.out',
             force3D: true,
-            clearProps: 'will-change,transform'
+            onComplete: function () {
+              card.classList.add('anim-done');
+              gsap.set(card, { clearProps: 'will-change,transform' });
+            }
           });
         }
       });
